@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c1a">
+  <title>Amigo Games – עולם המשחקים</title>
+  <link rel="canonical" href="https://noam.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="Amigo Games">
+  <meta property="og:title" content="Amigo Games – עולם המשחקים">
+  <meta property="og:description" content="12 משחקים מלאים לשחק ישירות בדפדפן, לצבור נקודות ולהתחרות בטבלת המובילים.">
+  <meta property="og:url" content="https://noam.github.io/">
+  <meta property="og:image" content="https://noam.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <button class="brand" data-route="home" aria-label="Amigo Games">
+      <span class="brand-mark">A</span><span>AMIGO <b>GAMES</b></span>
+    </button>
+    <nav>
+      <button class="nav-btn active" data-route="home">בית</button>
+      <button class="nav-btn" data-route="games">משחקים</button>
+      <button class="nav-btn" data-route="leaderboard">טבלת מובילים</button>
+      <button class="nav-btn" data-route="achievements">הישגים</button>
+    </nav>
+    <div class="header-actions">
+      <div class="coins"><span>◆</span><b id="coinCount">0</b></div>
+      <button id="profileButton" class="profile-btn">התחברות</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> עולם המשחקים שלך</div>
+          <h1>שחק. תחרה.<br><em>הפוך לאגדה.</em></h1>
+          <p>12 משחקים מלאים, הישגים, נקודות וטבלת מובילים – הכל בדפדפן ובחינם.</p>
+          <div class="hero-actions">
+            <button class="primary" data-route="games">לכל המשחקים <span>←</span></button>
+            <button class="secondary" id="randomGame">משחק אקראי <span>✦</span></button>
+            <button class="secondary" id="facebookShare">שתף בפייסבוק <span>f</span></button>
+          </div>
+          <div class="stats">
+            <div><b>12</b><span>משחקים מלאים</span></div>
+            <div><b>∞</b><span>רמות וסיבובים</span></div>
+            <div><b>0</b><span>הורדות</span></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-controller">🎮</div>
+          <div class="float-card card-one">🏆 <b>שיאים</b><small>שמור את ההתקדמות</small></div>
+          <div class="float-card card-two">⚡ <b>משחק מיידי</b><small>ללא הורדה</small></div>
+        </div>
+      </div>
+
+      <section class="content-section">
+        <div class="section-heading">
+          <div><span class="kicker">מומלצים עבורך</span><h2>משחקים חמים 🔥</h2></div>
+          <button class="text-btn" data-route="games">הצג הכל ←</button>
+        </div>
+        <div id="featuredGrid" class="game-grid"></div>
+      </section>
+
+      <section class="content-section categories-section">
+        <div class="section-heading"><div><span class="kicker">מצא את הסגנון שלך</span><h2>קטגוריות</h2></div></div>
+        <div id="categoryGrid" class="category-grid"></div>
+      </section>
+    </section>
+
+    <section id="gamesPage" class="page">
+      <div class="page-hero">
+        <span class="kicker">ארקייד אמיתי בדפדפן</span>
+        <h1>כל המשחקים</h1>
+        <p>בחר משחק, השיג ניקוד גבוה ועלה בטבלת המובילים.</p>
+        <div class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="חפש משחק..."></div>
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+      <div id="allGamesGrid" class="game-grid"></div>
+    </section>
+
+    <section id="gamePage" class="page">
+      <button class="back-btn" data-route="games">→ חזרה למשחקים</button>
+      <div class="game-layout">
+        <div class="game-stage">
+          <div class="game-top">
+            <div><span id="gameCategory" class="kicker"></span><h1 id="gameTitle"></h1></div>
+            <div class="game-score"><div><small>ניקוד</small><b id="currentScore">0</b></div><div><small>שיא אישי</small><b id="personalBest">0</b></div></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+            <div id="gameOverlay" class="game-overlay">
+              <div class="overlay-icon" id="overlayIcon">🎮</div>
+              <h2 id="overlayTitle">מוכן לשחק?</h2>
+              <p id="overlayText">לחץ על התחל והיכנס לפעולה.</p>
+              <button id="startButton" class="primary">התחל משחק</button>
+            </div>
+          </div>
+          <div class="game-controls">
+            <button id="pauseButton" class="control-btn">Ⅱ השהייה</button>
+            <button id="restartButton" class="control-btn">↻ הפעלה מחדש</button>
+            <button id="soundButton" class="control-btn">🔊 קול</button>
+          </div>
+        </div>
+        <aside class="game-sidebar">
+          <div class="instruction-card"><h3>איך משחקים?</h3><p id="gameInstructions"></p></div>
+          <div class="instruction-card"><h3>בקרות</h3><div id="gameControls"></div></div>
+          <div class="instruction-card achievement-card"><h3>פרס המשחק</h3><p id="gameReward"></p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="leaderboardPage" class="page">
+      <div class="page-hero"><span class="kicker">תחרות שבועית</span><h1>טבלת המובילים</h1><p>היכנס כדי לשמור את התוצאות שלך ולהתחרות.</p></div>
+      <div class="leaderboard-card">
+        <div class="leader-head"><span>#</span><span>שחקן</span><span>ניקוד</span><span>מטבעות</span></div>
+        <div id="leaderboardRows"></div>
+      </div>
+    </section>
+
+    <section id="achievementsPage" class="page">
+      <div class="page-hero"><span class="kicker">האוסף שלך</span><h1>הישגים ופרסים</h1><p>השג תוצאות, אסוף מטבעות ופתח את כל הפרסים.</p></div>
+      <div id="achievementGrid" class="achievement-grid"></div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">×</button>
+      <div id="authContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
